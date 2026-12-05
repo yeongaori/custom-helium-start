@@ -629,6 +629,9 @@ main {
   perspective: 1200px;
   transform-style: preserve-3d;
 }
+.preload * {
+  transition: none !important;
+}
 .search-container {
   transition: transform var(--a-smooth), box-shadow var(--a-smooth);
   will-change: transform, box-shadow;

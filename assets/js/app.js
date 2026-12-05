@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchCombobox = document.getElementById('search-combobox');
     const suggestionsList = document.getElementById('suggestions-list');
 
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('preload')));
+
     searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && searchInput.value) {
             searchInput.value = '';
