@@ -13,8 +13,6 @@
     --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
     --a-snappy: 0.12s cubic-bezier(0.2, 0, 0, 1);
     --a-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    --a-entrance: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    --a-fast-entrance: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --a-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     --glass-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
     --glass-border: 1px solid rgba(255, 255, 255, 0.12);
@@ -133,32 +131,6 @@ main {
     transform-style: preserve-3d;
 }
 
-.entrance-reveal {
-    opacity: 0;
-    will-change: transform, opacity, filter;
-    animation: reveal var(--a-entrance) forwards;
-    backface-visibility: hidden;
-}
-
-.search-wrapper {
-    will-change: transform, opacity;
-}
-
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.97);
-        filter: blur(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-        filter: blur(0);
-    }
-}
-
 .search-container {
     transition: transform var(--a-smooth), box-shadow var(--a-smooth);
     will-change: transform, box-shadow;
@@ -274,31 +246,6 @@ main {
     backface-visibility: hidden;
     color: #fff;
     text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    animation: reveal-fast var(--a-fast-entrance) forwards, clockBreath 8s ease-in-out 1s infinite;
-}
-
-@keyframes reveal-fast {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-}
-
-@keyframes clockBreath {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.92;
-    }
 }
 
 #clock .colon {
